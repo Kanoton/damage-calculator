@@ -3,6 +3,59 @@ const { test, expect } = require('@playwright/test');
 const skillFolder=process.env.SKILL_TEST_FOLDER||'07_skill';
 if(!['07_skill','08_screen_reader'].includes(skillFolder))throw Error('Unknown skill test folder');
 
+for(const protocol of ['http','file'])test(`December battle card ranges ${skillFolder} ${protocol}`,async({page})=>{
+ const errors=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.goto(protocol==='file'?require('url').pathToFileURL(require('path').resolve(skillFolder+'/index.html')).href:`/${skillFolder}/`);
+ await page.locator('.role-tab[data-role="attack"]').click();
+ const distributions=await page.evaluate(()=>{
+  const attack=document.querySelector('.mode-content[data-role="attack"]'),defense=document.querySelector('.mode-content[data-role="defense"]');
+  function distribution(counts,isDefense=false,base=10){
+   const calculator=isDefense?defense:attack;
+   for(const input of calculator.querySelectorAll('input[id^="Atk"],input[id^="Def"]'))input.value=String(counts[input.id]||0);
+   return [...(isDefense?getDefensePowerDistribution(calculator,base):getAttackPowerDistribution(calculator,base))];
+  }
+  return {
+   singles:['Atk1','Atk2','Atk3','Atk4','Def1','Def2','Def3'].map(id=>({id,values:distribution({[id]:1},id.startsWith('Def'))})),
+   twoLarge:distribution({Atk2:2}),
+   multiplied:distribution({Atk2:1,Atk7:1},false,2)
+  };
+ });
+ for(const {id,values} of distributions.singles){
+  const [minimum,maximum]=({Atk1:[11,13],Atk2:[12,16],Atk3:[13,20],Atk4:[14,30],Def1:[11,13],Def2:[12,16],Def3:[13,20]})[id];
+  expect(values.map(([value])=>value)).toEqual(Array.from({length:maximum-minimum+1},(_,i)=>minimum+i));
+  for(const [,probability] of values)expect(probability).toBeCloseTo(1/values.length,12);
+ }
+ const twoLarge=new Map(distributions.twoLarge);
+ expect([...twoLarge.keys()]).toEqual([14,15,16,17,18,19,20,21,22]);
+ expect(twoLarge.get(14)).toBeCloseTo(1/25,12);expect(twoLarge.get(18)).toBeCloseTo(5/25,12);
+ expect([...twoLarge.values()].reduce((a,b)=>a+b,0)).toBeCloseTo(1,12);
+ expect(distributions.multiplied.map(([value])=>value)).toEqual([15,16,18,19,21]);
+ // The visible damage distribution must use the new lower bound too: 10 + two [2,6] cards + dice difference.
+ await page.evaluate(()=>{
+  const calculator=document.querySelector('.mode-content[data-role="attack"]');
+  for(const input of calculator.querySelectorAll('input[id^="Atk"]'))input.value=input.id==='Atk2'?'2':'0';
+  for(const [id,value] of [['attackPower1',10],['defensePower1',0],['damageAdd1',0],['damageReduce1',0],['hp1',100]])document.getElementById(id).value=String(value);
+  document.getElementById('Atk2').dispatchEvent(new Event('input',{bubbles:true}));
+ });
+ const attack=page.locator('.mode-content[data-role="attack"]');
+ await expect(attack.locator('.future-damage-range')).toHaveText('9～27');
+ await expect(attack.locator('.future-expected-damage')).toHaveText('18.00');
+ await expect(attack.locator('.future-result-rate')).toHaveText('0.00%');
+ // The defense summary also convolves the updated [3,10] range, including the damage floor.
+ await page.locator('.role-tab[data-role="defense"]').click();
+ await page.evaluate(()=>{
+  const calculator=document.querySelector('.mode-content[data-role="defense"]');
+  for(const input of calculator.querySelectorAll('input[id^="Def"]'))input.value=input.id==='Def3'?'1':'0';
+  for(const [id,value] of [['attackPower2',20],['defensePower2',0],['damageAdd2',0],['damageReduce2',0],['hp2',100]])document.getElementById(id).value=String(value);
+  document.getElementById('Def3').dispatchEvent(new Event('input',{bubbles:true}));
+ });
+ const defense=page.locator('.mode-content[data-role="defense"]');
+ await expect(defense.locator('.future-damage-range')).toHaveText('5～22');
+ await expect(defense.locator('.future-expected-damage')).toHaveText('13.50');
+ await expect(defense.locator('.future-result-rate')).toHaveText('100.00%');
+ expect(errors).toEqual([]);
+});
+
 for(const protocol of ['http','file'])for(const [width,height] of [[1000,1400],[1920,1080]])test(`Souri registered stats and Card2 ${skillFolder} ${protocol} ${width}x${height}`,async({page})=>{
  await page.setViewportSize({width,height});
  await page.goto(protocol==='file'?require('url').pathToFileURL(require('path').resolve(skillFolder+'/index.html')).href:`/${skillFolder}/`);
