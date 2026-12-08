@@ -169,7 +169,7 @@ test('08: CSV maps all variants to canonical characters and excludes monsters fr
  await expect(page.locator('#reader-mapping-preview img')).toHaveCount(4);
  await expect(page.locator('#reader-mapping-preview img').first()).toHaveAttribute('alt',/^パルナン /);
  expect(await page.locator('#reader-mapping-preview img').evaluateAll(imgs=>Promise.all(imgs.map(async im=>{await im.decode();return im.naturalWidth>0;})))).toEqual([true,true,true,true]);
- expect(await page.locator('#reader-learn-id option').count()).toBe(36);
+ expect(await page.locator('#reader-learn-id option').count()).toBe(38);
  expect(await page.evaluate(()=>ScreenReaderMiniCharacterMapping.forCharacter('M0005'))).toEqual([]);
  await page.locator('#reader-learn-kind').selectOption('chip-small:0');
  await expect(page.locator('#reader-mapping-preview img')).toHaveCount(0);
