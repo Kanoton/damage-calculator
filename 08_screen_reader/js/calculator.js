@@ -223,15 +223,15 @@ function getAttackPowerDistribution(calculator, baseAttackPower) {
     let bonusDistribution = new Map([[0, 1]]);
 
     // ランダム増加カード
-    for (const [id, maxBonus] of [
-        ["Atk1", 3],
-        ["Atk2", 6],
-        ["Atk3", 10],
-        ["Atk4", 20]
+    for (const [id, minBonus, maxBonus] of [
+        ["Atk1", 1, 3],
+        ["Atk2", 2, 6],
+        ["Atk3", 3, 10],
+        ["Atk4", 4, 20]
     ]) {
         bonusDistribution = addUniformCardBonus(
             bonusDistribution,
-            1,
+            minBonus,
             maxBonus,
             cardCounts[id]
         );
@@ -281,14 +281,14 @@ function getDefensePowerDistribution(calculator, baseDefensePower) {
 
     let bonusDistribution = new Map([[0, 1]]);
 
-    for (const [id, maxBonus] of [
-        ["Def1", 3],
-        ["Def2", 6],
-        ["Def3", 10]
+    for (const [id, minBonus, maxBonus] of [
+        ["Def1", 1, 3],
+        ["Def2", 2, 6],
+        ["Def3", 3, 10]
     ]) {
         bonusDistribution = addUniformCardBonus(
             bonusDistribution,
-            1,
+            minBonus,
             maxBonus,
             cardCounts[id]
         );
