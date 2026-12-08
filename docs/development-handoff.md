@@ -1,6 +1,13 @@
 # Development Handoff
 
-Last updated: 2026-12-08 (Japan)
+Last updated: 2026-12-09 (Japan)
+
+## 2026-12-09：updatepic画像素材の追加
+
+- 基準main `8f46b9593bdfbc81428776b00d90c5ab4401cde4`。利用者提供 `updatepic(2).zip`（SHA256 `d95c6b95c0666692c982f696063d867c28c63a2f8bbd9dcf622e6cb37f84817c`）の297枚を、ZIP内の相対名を保って `images/` 配下へ追加。更新0・同一0・削除0。UT_Buff 9、UT_HandCard 4、UT_Hero_LevelUp 5、UT_Hero_ProfilePhoto 8、UT_Item_Emoji 262、UT_Platform 2、UT_Relic 7。全ファイルの登録先・寸法・blob SHA・SHA256は `docs/assets/updatepic-20261209.csv`。
+- `UT_Hero_ProfilePhoto_1076.png` が含まれ、利用者指定のトレンディウィザードの元画像を目視確認。画像の登録と、CSV対応表・画面読取辞書への分類追加は分離する。今回は新しいProfilePhoto 8枚を既存の `pending-images.json` へhash付きで追記し、既存の分類・生成JSは変更しない。
+- 全PNGの整合性／読込、ZIPと配置先のbyte単位の一致、パス重複・逸脱、元ツリーとの追加のみの差分を確認。生成辞書のcheckと最終ブラウザ回帰は同PRのCIを参照。キャラ/PT総当たりは対象外。
+- 保留中の建築認識PR #286（head `410d7d9f75a694f5445569387a4a4f71712a1fe6`）は変更・マージしない。今回の登録ではコード・ルールCSV・既存画像・計算／建築認識の実装を変更しない。
 
 ## 2026-12-08：新キャラ2人・異変図書館の図鑑情報更新
 
