@@ -29,7 +29,7 @@ for(const protocol of ['http','file'])test(`December characters and library data
  await page.locator('#mp-tab-map').click();await expect(page.locator('#mp-map-features')).toContainText('未知の形態');await expect(page.locator('#mp-map-features')).toContainText('2ターンの間、攻撃力+2');
  const events=await page.evaluate(()=>INITIAL_MAP_DATA.events.filter(r=>r.map_id==='MAP0104'&&['7','10'].includes(r['進捗'])&&r.monster_id).map(r=>[r['進捗'],r.monster_id,r['出現数']]));
  expect(events).toEqual([['7','M0117|M0024|M0119','1|1|1'],['10','M0117|M0125','1|2']]);
- await selectCharacter(page,'1');await page.locator('.chip-category-tabs [data-category="マップ固有"]').click();
+ await selectCharacter(page,'1');await selectChipCategory(page,'マップ固有');
  for(const id of ['213','214','215','216','217'])await expect(page.locator(`.chip-select[data-id="${id}"]`)).toBeVisible();
  await page.locator('.chip-select[data-id="213"]').click();await expect(page.locator('#selected-character-move')).toHaveText('1');
  await page.locator('.chip-select[data-id="216"]').click();await expect(page.locator('#damageAdd1')).toHaveValue('1');
