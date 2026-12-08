@@ -3,6 +3,40 @@ const { test, expect } = require('@playwright/test');
 const skillFolder=process.env.SKILL_TEST_FOLDER||'07_skill';
 if(!['07_skill','08_screen_reader'].includes(skillFolder))throw Error('Unknown skill test folder');
 
+for(const protocol of ['http','file'])test(`December characters and library data ${skillFolder} ${protocol}`,async({page})=>{
+ const errors=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.goto(protocol==='file'?require('url').pathToFileURL(require('path').resolve(skillFolder+'/index.html')).href:`/${skillFolder}/`);
+ for(const [id,name,levels] of [['107','桜羽エマ',[[9,1,1,0],[11,2,1,0],[11,2,1,0],[11,3,2,1]]],['108','二階堂ヒロ',[[7,1,0,0],[7,2,1,1],[7,4,1,1],[7,6,1,2]]]]){
+  await selectCharacter(page,id);await expect(page.locator('#selected-character-name')).toHaveText(name);
+  await expect.poll(()=>page.locator(`.character-select[data-id="${id}"] img`).first().evaluate(im=>im.complete&&im.naturalWidth>0)).toBe(true);
+  for(const [lv,[hp,atk,def,move]] of levels.entries()){
+   if(lv)await page.locator('#selected-character-portrait').click();
+   await expect(page.locator('#selected-character-hp')).toHaveText(String(hp));await expect(page.locator('#selected-character-atk')).toHaveValue(String(atk));await expect(page.locator('#selected-character-def')).toHaveValue(String(def));await expect(page.locator('#selected-character-move')).toHaveText(String(move));
+  }
+ }
+ await page.getByRole('button',{name:/正しくない敵を攻撃：オフ/}).click();await expect(page.locator('#selected-character-atk')).toHaveValue('8');
+ await page.getByRole('button',{name:/正しくない敵を攻撃：オン/}).click();await expect(page.locator('#selected-character-atk')).toHaveValue('6');
+ await selectCharacter(page,'30');const wine=page.getByLabel('仙醸（残りターン）の数');await wine.fill('2');await wine.dispatchEvent('change');await expect(page.locator('#selected-character-atk')).toHaveValue('5');
+ await page.locator('#turn-end').click();await expect(wine).toHaveValue('1');await page.locator('#turn-end').click();await expect(wine).toHaveValue('0');await expect(page.locator('#selected-character-atk')).toHaveValue('1');
+ await page.locator('.role-tab[data-role="map"]').click();await page.locator('#mp-map-select').selectOption('MAP0104');await page.locator('#mp-tab-monsters').click();
+ for(const [difficulty,atk,def,hp,truthHp,trendy] of [['普通',1,1,9,229,[3,2,24]],['困難',1,1,10,230,[4,2,26]],['悪夢',2,1,11,267,[5,2,28]],['狂気',3,1,12,268,[5,3,32]]]){
+  await page.locator('#mp-difficulty').selectOption(difficulty);
+  for(const [id,values] of [['M0116',[atk,def,hp]],['M0115',[atk+3,def+10,truthHp]],['M0125',trendy]]){
+   const monster=page.locator(`.mp-monster[data-id="${id}"]`);await expect(monster).toBeVisible();
+   for(const [i,key] of ['攻撃','防御','HP'].entries())await expect(monster.locator(`.mp-stat[data-kind="${key}"] strong`)).toHaveText(String(values[i]));
+  }
+ }
+ await page.locator('#mp-tab-map').click();await expect(page.locator('#mp-map-features')).toContainText('未知の形態');await expect(page.locator('#mp-map-features')).toContainText('2ターンの間、攻撃力+2');
+ const events=await page.evaluate(()=>INITIAL_MAP_DATA.events.filter(r=>r.map_id==='MAP0104'&&['7','10'].includes(r['進捗'])&&r.monster_id).map(r=>[r['進捗'],r.monster_id,r['出現数']]));
+ expect(events).toEqual([['7','M0117|M0024|M0119','1|1|1'],['10','M0117|M0125','1|2']]);
+ await selectCharacter(page,'1');await page.locator('.chip-category-tabs [data-category="マップ固有"]').click();
+ for(const id of ['213','214','215','216','217'])await expect(page.locator(`.chip-select[data-id="${id}"]`)).toBeVisible();
+ await page.locator('.chip-select[data-id="213"]').click();await expect(page.locator('#selected-character-move')).toHaveText('1');
+ await page.locator('.chip-select[data-id="216"]').click();await expect(page.locator('#damageAdd1')).toHaveValue('1');
+ const deaths=page.getByLabel('儀礼剣で倒された回数の数');await deaths.fill('2');await deaths.dispatchEvent('change');await expect(page.locator('#damageAdd1')).toHaveValue('3');
+ expect(errors).toEqual([]);
+});
+
 for(const protocol of ['http','file'])test(`December battle card ranges ${skillFolder} ${protocol}`,async({page})=>{
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto(protocol==='file'?require('url').pathToFileURL(require('path').resolve(skillFolder+'/index.html')).href:`/${skillFolder}/`);
@@ -988,7 +1022,7 @@ test('07 skill: character cards use Hero Card2 artwork and live stats while pres
   await route.fulfill({response,body:csv.replace('12,10,9,1,1,0,11','12,10,19,7,6,0,11')});
  });
  await page.goto(`/${skillFolder}/`);await page.locator('.role-tab.character-tab').click();
- await expect(page.locator('.character-select')).toHaveCount(36);
+ await expect(page.locator('.character-select')).toHaveCount(38);
  const mimi=page.locator('.character-select[data-id="1"]');
  await expect(mimi.locator('.character-list-image')).toHaveAttribute('src','../images/UT_Hero_Card2/UT_Hero_Card2_108.png');
  await expect.poll(()=>mimi.locator('.character-list-image').evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
@@ -1016,7 +1050,7 @@ test('07 skill: file protocol keeps character cards, tooltip and selection', asy
  const path=require('path'),{pathToFileURL}=require('url');
  await page.goto(pathToFileURL(path.resolve(__dirname,'..',skillFolder,'index.html')).href);
  await page.locator('.role-tab.character-tab').click();
- await expect(page.locator('.character-select')).toHaveCount(36);
+ await expect(page.locator('.character-select')).toHaveCount(38);
  const mimi=page.locator('.character-select[data-id="1"]');
  await expect(mimi.locator('.character-list-image')).toHaveAttribute('src','../images/UT_Hero_Card2/UT_Hero_Card2_108.png');
  await expect(mimi.locator('[data-stat="lv0_hp"]')).toHaveText('9');

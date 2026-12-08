@@ -1,7 +1,7 @@
 // DOM builders for map-specific roster gimmicks. State changes are supplied as callbacks.
 function createMapFeatureSections(rows){
  const fragment=document.createDocumentFragment();
- for(const [kind,title]of [['card','マップ固有カード'],['keyword','状態効果']]){
+ for(const [kind,title]of [['card','マップ固有カード'],['common_card','追加の共通カード'],['keyword','状態効果']]){
   const entries=rows.filter(row=>row.kind===kind);if(!entries.length)continue;
   const section=document.createElement('section'),heading=document.createElement('h2'),grid=document.createElement('div');section.className='mp-feature-section';section.dataset.featureKind=kind;heading.textContent=title;grid.className='mp-feature-grid';
   for(const row of entries){

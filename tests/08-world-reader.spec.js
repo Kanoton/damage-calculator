@@ -1,6 +1,6 @@
 const {test,expect}=require('@playwright/test');
 const fixture=n=>require('./fixtures/screen-reader/world-'+n+'.json').image;
-async function open(page){await page.goto('/08_screen_reader/');await page.waitForFunction(()=>window.ScreenReaderCharacterBridge?.catalog().characters.length===36);}
+async function open(page){await page.goto('/08_screen_reader/');await page.waitForFunction(()=>window.ScreenReaderCharacterBridge?.catalog().characters.length===38);}
 async function read(page,n,scale=1){return page.evaluate(async({image,scale})=>{const im=new Image();im.src=image;await im.decode();const c=document.createElement('canvas');c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);return ScreenReaderWorldVision.analyze(ScreenReaderVision.normalize(c));},{image:fixture(n),scale});}
 async function map(page){await page.locator('.role-tab[data-role="map"]').click();await page.locator('#mp-map-select').selectOption('MAP0003');await page.locator('#mp-difficulty').selectOption('普通');}
 
@@ -435,7 +435,7 @@ test('08 world: short autumn replay confirms three owls and one dinosaur at quar
 for(const protocol of ['http','file'])test(`08 autumn icon status: real stacks, turn counters and moved self icons (${protocol})`,async({page})=>{
  test.setTimeout(90000);await page.setViewportSize(protocol==='http'?{width:1440,height:900}:{width:950,height:1200});
  if(protocol==='file')await page.goto(require('url').pathToFileURL(require('path').resolve('08_screen_reader/index.html')).href);else await open(page);
- await page.waitForFunction(()=>window.ScreenReaderCharacterBridge?.catalog().characters.length===36);
+ await page.waitForFunction(()=>window.ScreenReaderCharacterBridge?.catalog().characters.length===38);
  await page.locator('#mp-map-select').selectOption('MAP0105');await page.locator('#mp-difficulty').selectOption('普通');
  await page.evaluate(()=>{ScreenReaderCharacterBridge.apply({selfId:'18',members:[]});document.getElementById('reader-world-sync').checked=true;});
  const scenes=[1,2,3,4].map(i=>require('fs').readFileSync(`tests/fixtures/screen-reader/status-icons/scene-${i}.png`).toString('base64'));
@@ -455,7 +455,7 @@ for(const protocol of ['http','file'])test(`08 autumn icon status: real stacks, 
 for(const protocol of ['http','file'])test(`08 autumn icon status assets: anger and weakness from real pixels, library from source assets (${protocol})`,async({page})=>{
  test.setTimeout(90000);await page.setViewportSize(protocol==='http'?{width:1440,height:900}:{width:950,height:1200});
  if(protocol==='file')await page.goto(require('url').pathToFileURL(require('path').resolve('08_screen_reader/index.html')).href);else await open(page);
- await page.waitForFunction(()=>ScreenReaderCharacterBridge.catalog().characters.length===36);
+ await page.waitForFunction(()=>ScreenReaderCharacterBridge.catalog().characters.length===38);
  await page.locator('#mp-map-select').selectOption('MAP0105');await page.locator('#mp-difficulty').selectOption('狂気');
  await page.evaluate(()=>{ScreenReaderCharacterBridge.apply({selfId:'24',members:[]});document.getElementById('reader-world-sync').checked=true;});
  const images=['anger-weakness-real','library-asset-derived'].map(n=>require('fs').readFileSync('tests/fixtures/screen-reader/status-icons/'+n+'.png').toString('base64'));
@@ -479,7 +479,7 @@ for(const protocol of ['http','file'])test(`08 autumn icon status assets: anger 
 for(const protocol of ['http','file'])test(`08 autumn icon status abilities: asset-derived counters respect character limits (${protocol})`,async({page})=>{
  test.setTimeout(120000);await page.setViewportSize(protocol==='http'?{width:1440,height:900}:{width:950,height:1200});
  if(protocol==='file')await page.goto(require('url').pathToFileURL(require('path').resolve('08_screen_reader/index.html')).href);else await open(page);
- await page.waitForFunction(()=>ScreenReaderCharacterBridge.catalog().characters.length===36);
+ await page.waitForFunction(()=>ScreenReaderCharacterBridge.catalog().characters.length===38);
  const png=require('fs').readFileSync('tests/fixtures/screen-reader/status-icons/ability-asset-derived.png').toString('base64');
  const result=await page.evaluate(async({png,cases})=>{
   const im=new Image();im.src='data:image/png;base64,'+png;await im.decode();const frame=ScreenReaderVision.normalize(im),observed=ScreenReaderStatusIcons.analyze(frame);
@@ -509,7 +509,7 @@ for(const protocol of ['http','file'])test(`08 autumn icon status abilities: ass
 for(const protocol of ['http','file'])test(`08 autumn icon status flags: presence and completed stacks from source assets (${protocol})`,async({page})=>{
  test.setTimeout(120000);await page.setViewportSize(protocol==='http'?{width:1440,height:900}:{width:950,height:1200});
  if(protocol==='file')await page.goto(require('url').pathToFileURL(require('path').resolve('08_screen_reader/index.html')).href);else await open(page);
- await page.waitForFunction(()=>ScreenReaderCharacterBridge.catalog().characters.length===36);
+ await page.waitForFunction(()=>ScreenReaderCharacterBridge.catalog().characters.length===38);
  const png=require('fs').readFileSync('tests/fixtures/screen-reader/status-icons/flag-asset-derived.png').toString('base64');
  const result=await page.evaluate(async({png,cases})=>{
   const im=new Image();im.src='data:image/png;base64,'+png;await im.decode();const frame=ScreenReaderVision.normalize(im),observed=ScreenReaderStatusIcons.analyze(frame),rows=[];

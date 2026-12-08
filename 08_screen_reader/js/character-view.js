@@ -63,7 +63,7 @@ function createCharacterListCardView(row){
  const img=document.createElement('img');img.className='character-list-image';img.alt=row.name||'';img.loading='lazy';img.decoding='async';
  const missing=()=>{const text=document.createElement('span');text.className='character-list-image-missing';text.textContent='画像なし';portrait.replaceChildren(text);};
  img.addEventListener('error',missing,{once:true});portrait.append(img);
- if(row.hero_card_img)img.src='../images/UT_Hero_Card2/'+encodeURIComponent(row.hero_card_img);else missing();
+ if(row.hero_card_img)img.src='../images/UT_Hero_Card2/'+encodeURIComponent(row.hero_card_img);else if(row.images)img.src='../images/character/'+encodeURIComponent(row.images);else missing();
  const details=document.createElement('div');details.className='character-list-details';
  const name=document.createElement('strong');name.className='character-list-name';name.textContent=row.name||'';
  const stats=document.createElement('div');stats.className='character-list-stats';
