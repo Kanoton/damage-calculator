@@ -126,7 +126,7 @@
   state().currentHp=Math.max(0,Math.min(maxHp,Number(state().currentHp)||0));
   const result={atk:base('atk'),def:base('def'),move:base('move'),hp:maxHp,damageReduce:0,damageAdd:(currentOpponent?.markStacks>0?1:0)+(currentOpponent?.fateEchoStacks>0?1:0)+(Number(currentOpponent?.erosionStacks)||0)};
   for(const rule of active){
-   if(!['atk','def','move','damageReduce'].includes(rule.target))continue;
+   if(!['atk','def','move','damageReduce','damageAdd'].includes(rule.target))continue;
    if(!triggerMatches(rule)||!conditionMatches(rule,maxHp))continue;
    result[rule.target]+=valueOf(rule,maxBonus);
   }

@@ -51,7 +51,7 @@ function createCharacterAssetView(row,folder,key){
  const file=String(row[key]||row.images||'').trim();
  const missing=()=>{const text=document.createElement('figcaption');text.textContent=img.alt+'：画像を読み込めませんでした。';item.replaceChildren(text);};
  img.addEventListener('error',missing,{once:true});item.append(img);
- const assetFolder=folder==='chip'&&['171','172','173'].includes(String(row.id))?'chip_icon':folder;
+ const assetFolder=folder==='chip'&&['171','172','173','212','213','214','215','216','217'].includes(String(row.id))?'chip_icon':folder;
  if(file)img.src='../images/'+assetFolder+'/'+encodeURIComponent(file);else missing();
  const button=document.createElement('button');button.type='button';button.dataset.id=row.id;
  return {item,button};
@@ -63,7 +63,7 @@ function createCharacterListCardView(row){
  const img=document.createElement('img');img.className='character-list-image';img.alt=row.name||'';img.loading='lazy';img.decoding='async';
  const missing=()=>{const text=document.createElement('span');text.className='character-list-image-missing';text.textContent='画像なし';portrait.replaceChildren(text);};
  img.addEventListener('error',missing,{once:true});portrait.append(img);
- if(row.hero_card_img)img.src='../images/UT_Hero_Card2/'+encodeURIComponent(row.hero_card_img);else missing();
+ if(row.hero_card_img)img.src='../images/UT_Hero_Card2/'+encodeURIComponent(row.hero_card_img);else if(row.images)img.src='../images/character/'+encodeURIComponent(row.images);else missing();
  const details=document.createElement('div');details.className='character-list-details';
  const name=document.createElement('strong');name.className='character-list-name';name.textContent=row.name||'';
  const stats=document.createElement('div');stats.className='character-list-stats';

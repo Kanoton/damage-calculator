@@ -1,7 +1,7 @@
 const {test,expect}=require('@playwright/test');
 const fixture=n=>require('./fixtures/screen-reader/'+n+'.json').image;
 
-async function open(page){await page.goto('/08_screen_reader/');await page.locator('#reader-toggle').click();await page.waitForFunction(()=>window.ScreenReaderCharacterBridge?.catalog().characters.length===36);await expect(page.locator('#reader-self option')).toHaveCount(37);}
+async function open(page){await page.goto('/08_screen_reader/');await page.locator('#reader-toggle').click();await page.waitForFunction(()=>window.ScreenReaderCharacterBridge?.catalog().characters.length===38);await expect(page.locator('#reader-self option')).toHaveCount(39);}
 async function readFixture(page,n){
  const image=fixture(n),data=Buffer.from(image.split(',')[1],'base64');
  await page.locator('#reader-file').setInputFiles({name:n+'.png',mimeType:'image/png',buffer:data});
@@ -13,7 +13,7 @@ const snapshot=page=>page.evaluate(()=>window.ScreenReaderCharacterBridge.snapsh
 
 for(const protocol of ['http','file'])test('08: self portrait assets November Souri and outfit originals remain identifiable '+protocol,async({page})=>{
  await page.goto(protocol==='file'?require('url').pathToFileURL(require('path').resolve('08_screen_reader/index.html')).href:'/08_screen_reader/');
- await page.waitForFunction(()=>ScreenReaderCharacterBridge?.catalog().characters.length===36);
+ await page.waitForFunction(()=>ScreenReaderCharacterBridge?.catalog().characters.length===38);
  const sources=protocol==='file'?Object.fromEntries([
   ...['104_03','123_03','124_03','130','130_Max','1075'].map(n=>'UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_'+n+'.png'),
   ...['104_03','123_03','123_03_sfw','124_03','130','130_sfw','130_Max','130_Max_sfw'].map(n=>'UT_Hero_Card2/UT_Hero_Card2_'+n+'.png')
@@ -40,7 +40,7 @@ for(const protocol of ['http','file'])test('08: self portrait assets November So
 for(const protocol of ['http','file'])for(const [width,height] of [[1000,1400],[1920,1080]])test(`08: self portrait assets recover real Kaisei independently of PT at ${width}x${height} ${protocol}`,async({page})=>{
  await page.setViewportSize({width,height});
  await page.goto(protocol==='file'?'file://'+require('path').resolve(__dirname,'../08_screen_reader/index.html'):'/08_screen_reader/');
- await page.locator('#reader-toggle').click();await page.waitForFunction(()=>window.ScreenReaderCharacterBridge?.catalog().characters.length===36);
+ await page.locator('#reader-toggle').click();await page.waitForFunction(()=>window.ScreenReaderCharacterBridge?.catalog().characters.length===38);
  const record=require('./fixtures/screen-reader/self-kaisei-20261019.json');
  const observed=await page.evaluate(async({image,left})=>{
   const im=new Image(),pt=new Image();im.src=image;pt.src=left;await Promise.all([im.decode(),pt.decode()]);
@@ -169,7 +169,7 @@ test('08: CSV maps all variants to canonical characters and excludes monsters fr
  await expect(page.locator('#reader-mapping-preview img')).toHaveCount(4);
  await expect(page.locator('#reader-mapping-preview img').first()).toHaveAttribute('alt',/^パルナン /);
  expect(await page.locator('#reader-mapping-preview img').evaluateAll(imgs=>Promise.all(imgs.map(async im=>{await im.decode();return im.naturalWidth>0;})))).toEqual([true,true,true,true]);
- expect(await page.locator('#reader-learn-id option').count()).toBe(36);
+ expect(await page.locator('#reader-learn-id option').count()).toBe(38);
  expect(await page.evaluate(()=>ScreenReaderMiniCharacterMapping.forCharacter('M0005'))).toEqual([]);
  await page.locator('#reader-learn-kind').selectOption('chip-small:0');
  await expect(page.locator('#reader-mapping-preview img')).toHaveCount(0);
@@ -360,7 +360,7 @@ async function closeReader(page){
 async function commonChips(page){await page.locator('.role-tab[data-role="character"]').click();await page.locator('#character-chip-tab').click();await page.locator('.chip-category-tabs button[data-category="共通"]').click();}
 
 for(const protocol of ['http','file'])test('08: observed maximum permits manual HP, chip and level changes and re-anchors on '+protocol,async({page})=>{
- if(protocol==='http')await open(page);else {await page.goto(require('url').pathToFileURL(require('path').resolve('08_screen_reader/index.html')).href);await page.waitForFunction(()=>ScreenReaderCharacterBridge?.catalog().characters.length===36);}
+ if(protocol==='http')await open(page);else {await page.goto(require('url').pathToFileURL(require('path').resolve('08_screen_reader/index.html')).href);await page.waitForFunction(()=>ScreenReaderCharacterBridge?.catalog().characters.length===38);}
  await page.evaluate(()=>ScreenReaderCharacterBridge.apply({selfId:'7',members:[{id:'7',slot:0,level:0,maxHp:14,currentHp:6,coin:12}]}));
  if(protocol==='http')await closeReader(page);await commonChips(page);
  const hp=page.locator('#selected-character-current-hp'),atk=page.locator('#selected-character-atk'),cookie=page.locator('.chip-select[data-id="7"]');
@@ -836,7 +836,7 @@ test('08: monster text tooltip follows difficulty and excludes roster cards',asy
 test('08: monster text tooltip retains readable long text and viewport bounds',async({page})=>{
  await openMonsterText(page,'MAP0104');const tile=page.locator('.mp-monster[data-id="M0116"]'),tip=page.locator('#monster-tooltip');
  for(const viewport of [{width:1280,height:800},{width:760,height:560}]){
-  await page.setViewportSize(viewport);await tile.scrollIntoViewIfNeeded();await tile.hover();await expect(tip).toContainText('証拠の否認［CT 3］');
+  await page.setViewportSize(viewport);await tile.scrollIntoViewIfNeeded();await tile.hover();await expect(tip).toContainText('証拠の否認［CT 2］');
   const box=await tip.boundingBox();expect(box.x).toBeGreaterThanOrEqual(7);expect(box.y).toBeGreaterThanOrEqual(7);expect(box.x+box.width).toBeLessThanOrEqual(viewport.width-7);expect(box.y+box.height).toBeLessThanOrEqual(viewport.height-7);
   await tip.hover();await page.screenshot({path:test.info().outputPath('monster-before-scroll-'+viewport.width+'.png')});await page.mouse.wheel(0,2400);await expect.poll(()=>tip.evaluate(el=>el.scrollTop)).toBeGreaterThan(0);await expect(tip).toBeVisible();
   await tip.evaluate(el=>el.scrollTop=0);await page.screenshot({path:test.info().outputPath('monster-text-'+viewport.width+'.png')});

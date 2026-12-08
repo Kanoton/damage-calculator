@@ -72,3 +72,9 @@
 "R074","211","modifier","atk","per_stack","1","罪証","","4","","","while_owned","while_owned","self"
 "R075","211","modifier","def","per_stack","1","罪証","","4","","","while_owned","while_owned","self"
 R076,54,modifier,atk,per_stack,2,電撃グローブ命中数,,,,,while_owned,this_round,self
+"DEC20261208-213-73","213","modifier","move","fixed","1","","","","","","while_owned","while_owned","self"
+"DEC20261208-214-74","214","modifier","move","fixed","2","","","","","","while_owned","while_owned","self"
+"DEC20261208-214-75","214","modifier","move","floor_per_unit","1","魔法のほうきの振り込み回数","2","","","","while_owned","while_owned","self"
+"DEC20261208-215-76","215","modifier","atk","per_stack","1","白い鳥の戦闘終了回数","","","","","while_owned","while_owned","self"
+"DEC20261208-216-77","216","modifier","damageAdd","fixed","1","","","","","","while_owned","while_owned","self"
+"DEC20261208-216-78","216","modifier","damageAdd","per_stack","1","儀礼剣で倒された回数","","","","","while_owned","while_owned","self"
