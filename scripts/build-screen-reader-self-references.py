@@ -60,8 +60,20 @@ def build():
                              'data':base64.b64encode(data).decode(),'mask':base64.b64encode(packed).decode()})
                 ids.add(row['character_id'])
     expected = {r['character_id'] for r in profiles.values() if r['entity_type']=='キャラクター'}
-    if ids != expected:
-        raise ValueError(f'Self portrait coverage mismatch: {expected-ids}')
+    # A received PT avatar does not prove that a Card2 portrait exists.
+    # Keep an explicit reviewed list instead of silently ignoring missing IDs.
+    unavailable = set()
+    pending_path = ROOT/'csv/self_portrait_pending.csv'
+    for row in csv.DictReader(pending_path.open(encoding='utf-8-sig')):
+        profile = profiles.get(row['source_profile'])
+        ident = row['character_id']
+        if (not profile or profile['entity_type'] != 'キャラクター'
+                or (ident, row['name']) != (profile['character_id'], profile['name'])
+                or ident in unavailable or ident in ids or not row['reason'].strip()):
+            raise ValueError(f'Invalid unavailable Card2 identity: {row}')
+        unavailable.add(ident)
+    if ids | unavailable != expected:
+        raise ValueError(f'Self portrait coverage mismatch: {expected-(ids | unavailable)}')
     if {r['image'] for r in refs} != seen:
         raise ValueError('Some mapped self portraits have no opaque descriptor')
     result = {'version':1,'side':16,'sourceHash':digest.hexdigest(),'characters':refs}

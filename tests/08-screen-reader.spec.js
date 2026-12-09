@@ -162,7 +162,7 @@ test('08: profiles recognize an unseen outfit with transparency and preserve dup
 test('08: CSV maps all variants to canonical characters and excludes monsters from training',async({page})=>{
  await open(page);
  await expect(page.locator('#reader-mapping-status')).toContainText('CSV対応表');
- expect(await page.evaluate(()=>ScreenReaderMiniCharacterMapping.summary())).toEqual({source:'CSV対応表',total:200,characters:135,excluded:65});
+ expect(await page.evaluate(()=>ScreenReaderMiniCharacterMapping.summary())).toEqual({source:'CSV対応表',total:206,characters:140,excluded:66});
  await page.locator('#reader-details').evaluate(el=>el.open=true);
  await page.locator('.reader-training summary').click();
  await page.locator('#reader-learn-id').selectOption('2');
