@@ -130,7 +130,7 @@ test('08: profile assets expand real normal-screen PT identity without declaring
  expect(identities).toEqual(['105','19','106','27']);
 });
 
-test('08: masked profile matching covers 36 base portraits and rejects all included monster identities',async({page})=>{
+test('08: masked profile matching covers 38 base portraits and rejects all included monster identities',async({page})=>{
  await open(page);
  const result=await page.evaluate(()=>{
   const refs=ScreenReaderProfileReferences.characters,base=new Map(),monsters=new Map();
@@ -141,7 +141,7 @@ test('08: masked profile matching covers 36 base portraits and rejects all inclu
   const blank=ScreenReaderVision.profileMatch(new Uint8Array(768));
   return {count:base.size,wrong,monsterCount:monsters.size,falseMonsters,blank};
  });
- expect(result).toEqual({count:36,wrong:[],monsterCount:57,falseMonsters:[],blank:null});
+ expect(result).toEqual({count:38,wrong:[],monsterCount:58,falseMonsters:[],blank:null});
 });
 
 test('08: profiles recognize an unseen outfit with transparency and preserve duplicate-slot rejection',async({page})=>{
