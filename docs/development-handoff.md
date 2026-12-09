@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-09 (Japan)
 
+## 2026-12-09：受領素材の対応づけと図書館イベント反映
+
+- 基準main `f185b14e81293bf3a2a164553a95bd7da0a8a7d2`（#289）。利用者の「そのデータ参照してもろもろ更新」に基づき、対応を目視確認したProfilePhoto6枚・Relic5枚・カード3枚を現行07/08へ反映。対応・hash・未確定素材は `docs/assets/20261209-mappings/`。307は二階堂ヒロ108、308は桜羽エマ107であり、順序や素材番号からIDを決めていない。
+- トレンディM0125は正式ProfilePhoto1076で表示し、顔辞書ではPTの除外見本。新キャラ2名・衣装3種をPT辞書へ追加。mini mappingと形状／顔辞書を既存scriptから再生成し、閾値を変更しない。実戦HUDの新規精度は未検証で、左下Card2は未提供のため追加しない。
+- チップ213～217の元絵柄は50097～50101へ変更。撮影由来の丸いアイコン・レア度・過去の実画面見本は保持。共通カード3種に21032～21034を設定。数値・効果は変更しない。
+- 普通の動画観測を正本へ反映し、進捗7のトレンディ1体の転記漏れを補完（看守1・ゼリー1・トレンディ1・大怪盗1）。進捗1/4/7/10はProfilePhotoの新規図へ接続。旧図とCaptureは削除しない。07/08の同梱map-dataを同期。
+- 再描画は `scripts/render-library-event-reference.py`。観測・座標は `docs/map-event-output/anomalous-library/`。16アイコンのマス／接続線／他アイコン非重複を検証。まとめに未確認のミッション・専属カード・特殊マス・他難易度の終了進捗は同READMEへ引き継ぐ。
+- mini mapping／顔・チップ生成一致、07/08の個別・連結構文、4図の画素一致を確認。HTTP/fileの出現図・進捗7/10の追加数・正式画像表示と、新6種の派生PT一致／モンスター除外を既存テストへ追加。最終ブラウザ検証は同PRのCIを参照。キャラ/PT総当たりは実行しない。
+- Draftの建築認識PR #286（head `410d7d9f75a694f5445569387a4a4f71712a1fe6`）と旧保存版は変更しない。
+
 ## 2026-12-09：updatepic画像素材の追加
 
 - 基準main `8f46b9593bdfbc81428776b00d90c5ab4401cde4`。利用者提供 `updatepic(2).zip`（SHA256 `d95c6b95c0666692c982f696063d867c28c63a2f8bbd9dcf622e6cb37f84817c`）の297枚を、ZIP内の相対名を保って `images/` 配下へ追加。更新0・同一0・削除0。UT_Buff 9、UT_HandCard 4、UT_Hero_LevelUp 5、UT_Hero_ProfilePhoto 8、UT_Item_Emoji 262、UT_Platform 2、UT_Relic 7。全ファイルの登録先・寸法・blob SHA・SHA256は `docs/assets/updatepic-20261209.csv`。

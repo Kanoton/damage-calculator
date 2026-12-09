@@ -1,0 +1,547 @@
+{
+  "source_commit": "8f46b9593bdfbc81428776b00d90c5ab4401cde4",
+  "assets": [
+    {
+      "monster_id": "M0116",
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1067.png",
+      "sha256": "388bd11cd3de14674bd32ca7de343c3f31f163af64e50b18c8642a9c285f1f3e",
+      "status": "既存対応表を参照、絵柄を目視確認"
+    },
+    {
+      "monster_id": "M0117",
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1068.png",
+      "sha256": "bdcd01ad33fd236abf419486d553aa6201169dc9c92da3b3e7dad9e6e2e8603d",
+      "status": "既存対応表を参照、絵柄を目視確認"
+    },
+    {
+      "monster_id": "M0025",
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1023.png",
+      "sha256": "60e87545f6dbc52a74f92ecc585be80f399139f5c75c93387ae0be7ca62ff159",
+      "status": "既存対応表を参照、絵柄を目視確認"
+    },
+    {
+      "monster_id": "M0118",
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1069.png",
+      "sha256": "d0cdad152c09323ab60c62f647c8fdde01ffb1476206a518ccde517a9fa3c243",
+      "status": "既存対応表を参照、絵柄を目視確認"
+    },
+    {
+      "monster_id": "M0119",
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1070.png",
+      "sha256": "100e1093fb3e73d2ffa3d554726951700a1a8d7ce9088730ab47a04947e438cf",
+      "status": "既存対応表を参照、絵柄を目視確認"
+    },
+    {
+      "monster_id": "M0024",
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1022.png",
+      "sha256": "746bf67295a4c2db547de1aa05867ce7c8f6e09722dc2ffa8324c1623ddcad97",
+      "status": "既存対応表を参照、絵柄を目視確認"
+    },
+    {
+      "monster_id": "M0125",
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1076.png",
+      "sha256": "5b4384b34df4f6d35d119b5889b8e787081a045243ea64f03a99a0083c1f943d",
+      "status": "既存対応表を参照、絵柄を目視確認"
+    }
+  ],
+  "counts": {
+    "1": {
+      "total": 5,
+      "profiles": 5,
+      "pending": 0
+    },
+    "4": {
+      "total": 4,
+      "profiles": 4,
+      "pending": 0
+    },
+    "7": {
+      "total": 4,
+      "profiles": 4,
+      "pending": 0
+    },
+    "10": {
+      "total": 3,
+      "profiles": 3,
+      "pending": 0
+    }
+  },
+  "placements": [
+    {
+      "number": 1,
+      "monster_id": "M0116",
+      "name": "ゴクチョー",
+      "spawn": [
+        589,
+        264
+      ],
+      "center": [
+        590,
+        370
+      ],
+      "box": [
+        537,
+        314,
+        643,
+        426
+      ],
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1067.png",
+      "pending": false,
+      "leader": null,
+      "progress": 1
+    },
+    {
+      "number": 2,
+      "monster_id": "M0117",
+      "name": "看守",
+      "spawn": [
+        805,
+        156
+      ],
+      "center": [
+        908,
+        190
+      ],
+      "box": [
+        852,
+        138,
+        964,
+        242
+      ],
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1068.png",
+      "pending": false,
+      "leader": null,
+      "progress": 1
+    },
+    {
+      "number": 3,
+      "monster_id": "M0025",
+      "name": "魔法のティーポット",
+      "spawn": [
+        372,
+        156
+      ],
+      "center": [
+        480,
+        166
+      ],
+      "box": [
+        424,
+        120,
+        536,
+        213
+      ],
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1023.png",
+      "pending": false,
+      "leader": null,
+      "progress": 1
+    },
+    {
+      "number": 4,
+      "monster_id": "M0025",
+      "name": "魔法のティーポット",
+      "spawn": [
+        372,
+        805
+      ],
+      "center": [
+        230,
+        915
+      ],
+      "box": [
+        174,
+        868,
+        286,
+        961
+      ],
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1023.png",
+      "pending": false,
+      "leader": [
+        [
+          332.4725093857784,
+          835.6198870955237
+        ],
+        [
+          287.5810996245689,
+          870.3949228260382
+        ]
+      ],
+      "progress": 1
+    },
+    {
+      "number": 5,
+      "monster_id": "M0025",
+      "name": "魔法のティーポット",
+      "spawn": [
+        805,
+        805
+      ],
+      "center": [
+        980,
+        930
+      ],
+      "box": [
+        924,
+        884,
+        1036,
+        977
+      ],
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1023.png",
+      "pending": false,
+      "leader": [
+        [
+          845.6866735603368,
+          834.0619096859548
+        ],
+        [
+          922.3725330575866,
+          888.8375236125618
+        ]
+      ],
+      "progress": 1
+    },
+    {
+      "number": 1,
+      "monster_id": "M0118",
+      "name": "グリーティーポット",
+      "spawn": [
+        48,
+        156
+      ],
+      "center": [
+        220,
+        180
+      ],
+      "box": [
+        164,
+        126,
+        276,
+        234
+      ],
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1069.png",
+      "pending": false,
+      "leader": [
+        [
+          97.52024476827447,
+          162.90980159557319
+        ],
+        [
+          162.01919020926903,
+          171.90965444780497
+        ]
+      ],
+      "progress": 4
+    },
+    {
+      "number": 2,
+      "monster_id": "M0118",
+      "name": "グリーティーポット",
+      "spawn": [
+        805,
+        372
+      ],
+      "center": [
+        980,
+        410
+      ],
+      "box": [
+        924,
+        356,
+        1036,
+        464
+      ],
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1069.png",
+      "pending": false,
+      "leader": [
+        [
+          853.8613367456279,
+          382.6098902647649
+        ],
+        [
+          922.0455465301749,
+          397.4156043894094
+        ]
+      ],
+      "progress": 4
+    },
+    {
+      "number": 3,
+      "monster_id": "M0118",
+      "name": "グリーティーポット",
+      "spawn": [
+        372,
+        588
+      ],
+      "center": [
+        230,
+        550
+      ],
+      "box": [
+        174,
+        496,
+        286,
+        604
+      ],
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1069.png",
+      "pending": false,
+      "leader": [
+        [
+          323.69956265916625,
+          575.0745308524529
+        ],
+        [
+          287.93201749363334,
+          565.5029342588597
+        ]
+      ],
+      "progress": 4
+    },
+    {
+      "number": 4,
+      "monster_id": "M0119",
+      "name": "大怪盗",
+      "spawn": [
+        1021,
+        697
+      ],
+      "center": [
+        960,
+        590
+      ],
+      "box": [
+        908,
+        534,
+        1011,
+        646
+      ],
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1070.png",
+      "pending": false,
+      "leader": [
+        [
+          996.2367838233399,
+          653.5628830999569
+        ],
+        [
+          992.9157622919262,
+          647.7374846760017
+        ]
+      ],
+      "progress": 4
+    },
+    {
+      "number": 1,
+      "monster_id": "M0024",
+      "name": "ゼリーウィザード",
+      "spawn": [
+        264,
+        48
+      ],
+      "center": [
+        480,
+        65
+      ],
+      "box": [
+        439,
+        9,
+        521,
+        121
+      ],
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1022.png",
+      "pending": false,
+      "leader": [
+        [
+          313.8458589011158,
+          51.92305370981004
+        ],
+        [
+          437.00616564395534,
+          61.61622599975575
+        ]
+      ],
+      "progress": 7
+    },
+    {
+      "number": 2,
+      "monster_id": "M0119",
+      "name": "大怪盗",
+      "spawn": [
+        913,
+        48
+      ],
+      "center": [
+        690,
+        65
+      ],
+      "box": [
+        638,
+        9,
+        741,
+        121
+      ],
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1070.png",
+      "pending": false,
+      "leader": [
+        [
+          863.1446572559374,
+          51.80063150963706
+        ],
+        [
+          743.4942137097626,
+          60.92196577100465
+        ]
+      ],
+      "progress": 7
+    },
+    {
+      "number": 3,
+      "monster_id": "M0117",
+      "name": "看守",
+      "spawn": [
+        372,
+        913
+      ],
+      "center": [
+        230,
+        930
+      ],
+      "box": [
+        174,
+        878,
+        286,
+        982
+      ],
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1068.png",
+      "pending": false,
+      "leader": [
+        [
+          322.3545056547324,
+          918.9434746751376
+        ],
+        [
+          287.9858197738107,
+          923.0580356608818
+        ]
+      ],
+      "progress": 7
+    },
+    {
+      "number": 4,
+      "monster_id": "M0125",
+      "name": "トレンディウィザード",
+      "spawn": [
+        805,
+        913
+      ],
+      "center": [
+        980,
+        940
+      ],
+      "box": [
+        931,
+        884,
+        1029,
+        996
+      ],
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1076.png",
+      "pending": false,
+      "leader": [
+        [
+          854.4153158967385,
+          920.6240773097825
+        ],
+        [
+          929.0233873641305,
+          932.1350369076087
+        ]
+      ],
+      "progress": 7
+    },
+    {
+      "number": 1,
+      "monster_id": "M0117",
+      "name": "看守",
+      "spawn": [
+        589,
+        264
+      ],
+      "center": [
+        590,
+        370
+      ],
+      "box": [
+        534,
+        318,
+        646,
+        422
+      ],
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1068.png",
+      "pending": false,
+      "leader": null,
+      "progress": 10
+    },
+    {
+      "number": 2,
+      "monster_id": "M0125",
+      "name": "トレンディウィザード",
+      "spawn": [
+        264,
+        805
+      ],
+      "center": [
+        200,
+        915
+      ],
+      "box": [
+        151,
+        859,
+        249,
+        971
+      ],
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1076.png",
+      "pending": false,
+      "leader": [
+        [
+          238.85532108481812,
+          848.2174168854689
+        ],
+        [
+          233.58760533842545,
+          857.2713033245813
+        ]
+      ],
+      "progress": 10
+    },
+    {
+      "number": 3,
+      "monster_id": "M0125",
+      "name": "トレンディウィザード",
+      "spawn": [
+        913,
+        805
+      ],
+      "center": [
+        980,
+        940
+      ],
+      "box": [
+        931,
+        884,
+        1029,
+        996
+      ],
+      "asset": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_1076.png",
+      "pending": false,
+      "leader": [
+        [
+          935.2278775835313,
+          849.7875145339809
+        ],
+        [
+          951.3182923040662,
+          882.2084994186407
+        ]
+      ],
+      "progress": 10
+    }
+  ]
+}

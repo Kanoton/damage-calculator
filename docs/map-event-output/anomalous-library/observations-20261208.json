@@ -1,0 +1,471 @@
+{
+  "schema_version": 1,
+  "map_id": "MAP0104",
+  "map_name": "異変図書館",
+  "difficulty": "普通",
+  "route_id": "",
+  "base_image": "images/Map/Layout_Anomalous_Library.png",
+  "source_commit": "8f46b9593bdfbc81428776b00d90c5ab4401cde4",
+  "pre_update_reference_commit": "ef757a1e5e50d5b8df072b693f36280b8813b8d2",
+  "video": "YHTJ1970_10x_silent.mp4",
+  "video_sha256": "45a9e8f888878b9d58251f990cf0b7489f4adfa9164e221f7db559c5502fdbbf",
+  "video_dimensions": [
+    1290,
+    2796
+  ],
+  "analysis_rotation": "90 degrees counter-clockwise",
+  "input_conditions": {
+    "speed_multiplier": 10,
+    "audio": false,
+    "difficulty": "利用者が普通と回答。冒頭のルーム設定でも普通を確認。",
+    "difficulty_common": "出現イベントは難易度共通として見るという利用者の指定。今回の実測は普通のみ。",
+    "random_spawn": "ランダムなしの作業前提は利用者指定。1本の録画から全条件の不在を独立証明したという意味ではない。"
+  },
+  "events": [
+    {
+      "status": "confirmed",
+      "progress": 1,
+      "monsters": [
+        {
+          "id": "M0116",
+          "count": 1
+        },
+        {
+          "id": "M0117",
+          "count": 1
+        },
+        {
+          "id": "M0025",
+          "count": 3
+        }
+      ],
+      "content": "ゴクチョー1体、看守1体、魔法のティーポット3体出現",
+      "attack_bonus": 0,
+      "defense_bonus": 0,
+      "spawn_mode": "fixed",
+      "image": "Library_Normal_Event_01.png",
+      "positions": [
+        [
+          589,
+          264
+        ],
+        [
+          805,
+          156
+        ],
+        [
+          372,
+          156
+        ],
+        [
+          372,
+          805
+        ],
+        [
+          805,
+          805
+        ]
+      ],
+      "spawn_assignments": [
+        {
+          "id": "M0116",
+          "xy": [
+            589,
+            264
+          ],
+          "label": "ゴクチョー",
+          "label_xy": [
+            505,
+            318
+          ]
+        },
+        {
+          "id": "M0117",
+          "xy": [
+            805,
+            156
+          ],
+          "label": "看守",
+          "label_xy": [
+            860,
+            182
+          ]
+        },
+        {
+          "id": "M0025",
+          "xy": [
+            372,
+            156
+          ],
+          "label": "魔法のティーポット",
+          "label_xy": [
+            440,
+            166
+          ]
+        },
+        {
+          "id": "M0025",
+          "xy": [
+            372,
+            805
+          ],
+          "label": "魔法のティーポット",
+          "label_xy": [
+            105,
+            851
+          ]
+        },
+        {
+          "id": "M0025",
+          "xy": [
+            805,
+            805
+          ],
+          "label": "魔法のティーポット",
+          "label_xy": [
+            858,
+            855
+          ]
+        }
+      ],
+      "position_source": "旧承認図のマス座標を土台に、今回の動画の出現演出・隣接マス・初行動前の位置を照合。動画の画面座標を直接転記したものではない。",
+      "evidence": {
+        "video_time_seconds": 2.1,
+        "detail": "初期出現カードの本文を確認。出現演出は約2.3〜2.6秒。位置は承認済み初期配置図も参照。"
+      }
+    },
+    {
+      "status": "confirmed",
+      "progress": 4,
+      "monsters": [
+        {
+          "id": "M0118",
+          "count": 3
+        },
+        {
+          "id": "M0119",
+          "count": 1
+        }
+      ],
+      "content": "グリーティーポット3体、大怪盗1体出現",
+      "attack_bonus": 0,
+      "defense_bonus": 0,
+      "spawn_mode": "fixed",
+      "image": "Library_Normal_Event_04.png",
+      "positions": [
+        [
+          48,
+          156
+        ],
+        [
+          805,
+          372
+        ],
+        [
+          372,
+          588
+        ],
+        [
+          1021,
+          697
+        ]
+      ],
+      "spawn_assignments": [
+        {
+          "id": "M0118",
+          "xy": [
+            48,
+            156
+          ],
+          "label": "グリーティーポット",
+          "label_xy": [
+            105,
+            181
+          ]
+        },
+        {
+          "id": "M0118",
+          "xy": [
+            805,
+            372
+          ],
+          "label": "グリーティーポット",
+          "label_xy": [
+            855,
+            405
+          ]
+        },
+        {
+          "id": "M0118",
+          "xy": [
+            372,
+            588
+          ],
+          "label": "グリーティーポット",
+          "label_xy": [
+            110,
+            560
+          ]
+        },
+        {
+          "id": "M0119",
+          "xy": [
+            1021,
+            697
+          ],
+          "label": "大怪盗",
+          "label_xy": [
+            905,
+            610
+          ]
+        }
+      ],
+      "position_source": "旧承認図のマス座標を土台に、今回の動画の出現演出・隣接マス・初行動前の位置を照合。動画の画面座標を直接転記したものではない。",
+      "evidence": {
+        "video_time_seconds": 32.43,
+        "detail": "中央上部の4相当のイベントアイコンと出現カード本文を確認。強化は別行。"
+      }
+    },
+    {
+      "status": "confirmed",
+      "progress": 4,
+      "monsters": [],
+      "content": "全モンスターに攻撃力+1、防御力+1",
+      "attack_bonus": 1,
+      "defense_bonus": 1,
+      "spawn_mode": "none",
+      "image": "",
+      "positions": [],
+      "spawn_assignments": [],
+      "position_source": "",
+      "evidence": {
+        "video_time_seconds": 32.43,
+        "detail": "出現カードに全モンスター攻撃力+1、防御力+1と明記。"
+      }
+    },
+    {
+      "status": "confirmed",
+      "progress": 7,
+      "monsters": [
+        {
+          "id": "M0117",
+          "count": 1
+        },
+        {
+          "id": "M0024",
+          "count": 1
+        },
+        {
+          "id": "M0125",
+          "count": 1
+        },
+        {
+          "id": "M0119",
+          "count": 1
+        }
+      ],
+      "content": "看守1体、ゼリーウィザード1体、トレンディウィザード1体、大怪盗1体出現",
+      "attack_bonus": 0,
+      "defense_bonus": 0,
+      "spawn_mode": "fixed",
+      "image": "Library_Normal_Event_07.png",
+      "positions": [
+        [
+          264,
+          48
+        ],
+        [
+          913,
+          48
+        ],
+        [
+          372,
+          913
+        ],
+        [
+          805,
+          913
+        ]
+      ],
+      "spawn_assignments": [
+        {
+          "id": "M0024",
+          "xy": [
+            264,
+            48
+          ],
+          "label": "ゼリーウィザード",
+          "label_xy": [
+            325,
+            8
+          ]
+        },
+        {
+          "id": "M0119",
+          "xy": [
+            913,
+            48
+          ],
+          "label": "大怪盗",
+          "label_xy": [
+            730,
+            8
+          ]
+        },
+        {
+          "id": "M0117",
+          "xy": [
+            372,
+            913
+          ],
+          "label": "看守",
+          "label_xy": [
+            235,
+            927
+          ]
+        },
+        {
+          "id": "M0125",
+          "xy": [
+            805,
+            913
+          ],
+          "label": "トレンディウィザード",
+          "label_xy": [
+            866,
+            941
+          ]
+        }
+      ],
+      "position_source": "旧承認図のマス座標を土台に、今回の動画の出現演出・隣接マス・初行動前の位置を照合。動画の画面座標を直接転記したものではない。",
+      "evidence": {
+        "video_time_seconds": 76.8,
+        "detail": "恐怖監視：看守1、ゼリー1、トレンディ1、大怪盗1を明記。トレンディの演出は手札・操作UIに一部隠れるため、約85秒の初行動開始時の位置と旧図右下イベントマスを併用して対応。"
+      }
+    },
+    {
+      "status": "confirmed",
+      "progress": 10,
+      "monsters": [
+        {
+          "id": "M0117",
+          "count": 1
+        },
+        {
+          "id": "M0125",
+          "count": 2
+        }
+      ],
+      "content": "看守1体、トレンディウィザード2体出現",
+      "attack_bonus": 0,
+      "defense_bonus": 0,
+      "spawn_mode": "fixed",
+      "image": "Library_Normal_Event_10.png",
+      "positions": [
+        [
+          589,
+          264
+        ],
+        [
+          264,
+          805
+        ],
+        [
+          913,
+          805
+        ]
+      ],
+      "spawn_assignments": [
+        {
+          "id": "M0117",
+          "xy": [
+            589,
+            264
+          ],
+          "label": "看守",
+          "label_xy": [
+            550,
+            318
+          ]
+        },
+        {
+          "id": "M0125",
+          "xy": [
+            264,
+            805
+          ],
+          "label": "トレンディウィザード",
+          "label_xy": [
+            38,
+            861
+          ]
+        },
+        {
+          "id": "M0125",
+          "xy": [
+            913,
+            805
+          ],
+          "label": "トレンディウィザード",
+          "label_xy": [
+            863,
+            861
+          ]
+        }
+      ],
+      "position_source": "旧承認図のマス座標を土台に、今回の動画の出現演出・隣接マス・初行動前の位置を照合。動画の画面座標を直接転記したものではない。",
+      "evidence": {
+        "video_time_seconds": 130.87,
+        "detail": "異変ウィッチ：看守1、トレンディ2、全モンスター攻撃力+1、防御力+1。約131.0〜131.2秒の新個体2/3の出現を確認。"
+      }
+    },
+    {
+      "status": "confirmed",
+      "progress": 10,
+      "monsters": [],
+      "content": "全モンスターに攻撃力+1、防御力+1",
+      "attack_bonus": 1,
+      "defense_bonus": 1,
+      "spawn_mode": "none",
+      "image": "",
+      "positions": [],
+      "spawn_assignments": [],
+      "position_source": "",
+      "evidence": {
+        "video_time_seconds": 130.87,
+        "detail": "出現カードに全モンスター攻撃力+1、防御力+1と明記。"
+      }
+    },
+    {
+      "status": "confirmed",
+      "kind": "game_over",
+      "progress": 18,
+      "monsters": [],
+      "content": "ゲームオーバー",
+      "attack_bonus": 0,
+      "defense_bonus": 0,
+      "spawn_mode": "none",
+      "image": "",
+      "positions": [],
+      "evidence": {
+        "video_time_seconds": 155,
+        "previous_progress": 17,
+        "marker_offset": 1,
+        "terminal_marker": "red_cross",
+        "image": "evidence/progress18.png",
+        "interpretation": "中央上部で17の次が赤い×。終了予定進捗18を確認。動画内で進捗18到達・ゲームオーバー発生を観測したわけではない。"
+      }
+    }
+  ],
+  "notes": [
+    "2026-12-09利用者の反映指示により、出現イベント・ProfilePhoto版の図を正本へ反映。解析時点のnotesとsource_commitは履歴として保存。",
+    "今回の解析ではGitHubの正本CSV・計算アプリを変更していない。候補CSVは普通だけを出力。",
+    "旧版との変更は進捗7のゼリー2→ゼリー1+トレンディ1、進捗10のゼリー2→トレンディ2。イベント進捗・総出現数・強化は維持。",
+    "現行mainの進捗7にはトレンディ1体が転記漏れしている。候補CSVでは補完済み。既存行へ単純追記しない。",
+    "出現位置は旧図の座標を土台に動画と照合。全座標を今回の動画から独立測量したものではない。進捗7のトレンディは初行動開始時の位置も補助に用いた。",
+    "普通の終了進捗は18。他難易度の終了進捗はこの動画では未検証。現行CSVは普通・困難18、悪夢・狂気17。出現イベント共通の前提と区別する。",
+    "進捗10到達後も動画を確認。録画末尾の現在進捗は13、終了予定表示は18。実際のゲームオーバー到達は未収録。",
+    "新たなランダム出現は設定せず、ランダム出現図は作成しない。",
+    "モンスター画像なしの緑枠図と、同一座標の名前入り確認図を出力。元のマスと1st〜4thを維持。"
+  ]
+}
