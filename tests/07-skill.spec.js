@@ -28,7 +28,15 @@ for(const protocol of ['http','file'])test(`December characters and library data
  }
  await page.locator('#mp-tab-map').click();await expect(page.locator('#mp-map-features')).toContainText('未知の形態');await expect(page.locator('#mp-map-features')).toContainText('2ターンの間、攻撃力+2');
  const events=await page.evaluate(()=>INITIAL_MAP_DATA.events.filter(r=>r.map_id==='MAP0104'&&['7','10'].includes(r['進捗'])&&r.monster_id).map(r=>[r['進捗'],r.monster_id,r['出現数']]));
- expect(events).toEqual([['7','M0117|M0024|M0119','1|1|1'],['10','M0117|M0125','1|2']]);
+ expect(events).toEqual([['7','M0117|M0024|M0125|M0119','1|1|1|1'],['10','M0117|M0125','1|2']]);
+ for(const progress of ['1','4','7','10']){
+  await page.getByRole('button',{name:progress+' のイベントを実行',exact:true}).hover();
+  const image=page.locator('#mp-event-image-layer img');await expect(image).toHaveAttribute('src',new RegExp('Library_ProfilePhoto/Library_Event_'+progress.padStart(2,'0')+'_ProfilePhoto.png$'));await expect.poll(()=>image.evaluate(im=>im.complete&&im.naturalWidth>0)).toBe(true);
+ }
+ await page.getByRole('button',{name:'7 のイベントを実行',exact:true}).click();await expect(page.locator('#map-roster-list .roster-card[data-id="M0125"]')).toHaveCount(1);
+ await page.getByRole('button',{name:'10 のイベントを実行',exact:true}).click();await expect(page.locator('#map-roster-list .roster-card[data-id="M0125"]')).toHaveCount(3);
+ const monsterArt=page.locator('#map-roster-list .roster-card[data-id="M0125"] .roster-portrait').first();await expect(monsterArt).toHaveAttribute('src',/UT_Hero_ProfilePhoto_1076.png$/);await expect.poll(()=>monsterArt.evaluate(im=>im.complete&&im.naturalWidth>0)).toBe(true);
+ for(const number of ['21032','21033','21034'])await expect(page.locator('#mp-map-features img[src$="UT_HandCard_'+number+'.png"]')).toHaveCount(1);
  await selectCharacter(page,'1');await selectChipCategory(page,'マップ固有');
  for(const id of ['213','214','215','216','217'])await expect(page.locator(`.chip-select[data-id="${id}"]`)).toBeVisible();
  await page.locator('.chip-select[data-id="213"]').click();await expect(page.locator('#selected-character-move')).toHaveText('1');

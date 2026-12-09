@@ -44,12 +44,6 @@
       "reason": "素材の受領・整理のみ。認識用の分類・照合見本への追加は保留。"
     },
     {
-      "image_file": "UT_Hero_ProfilePhoto_1076.png",
-      "sha256": "5b4384b34df4f6d35d119b5889b8e787081a045243ea64f03a99a0083c1f943d",
-      "source": "updatepic(2).zip",
-      "reason": "利用者提供の画像追加のみ。認識用の分類・照合見本への追加は別作業とし、既存辞書を変更しない。"
-    },
-    {
       "image_file": "UT_Hero_ProfilePhoto_1077.png",
       "sha256": "9d9dd2bd7f23668546af1e8ff0c106b13dfb6065f1501b733453394b1769cdf4",
       "source": "updatepic(2).zip",
@@ -58,36 +52,6 @@
     {
       "image_file": "UT_Hero_ProfilePhoto_1078.png",
       "sha256": "f196a57d46afc6bdf5b192a67b27d5897472cd0b451ad14c42fff2989a266248",
-      "source": "updatepic(2).zip",
-      "reason": "利用者提供の画像追加のみ。認識用の分類・照合見本への追加は別作業とし、既存辞書を変更しない。"
-    },
-    {
-      "image_file": "UT_Hero_ProfilePhoto_125_02.png",
-      "sha256": "4954ff2c5c2628ccd4d8b061d8106568f8eec1e5a9185318a7c2aebfaacf9446",
-      "source": "updatepic(2).zip",
-      "reason": "利用者提供の画像追加のみ。認識用の分類・照合見本への追加は別作業とし、既存辞書を変更しない。"
-    },
-    {
-      "image_file": "UT_Hero_ProfilePhoto_128_02.png",
-      "sha256": "df88d18a329a7c9974ee2dfebef74cb4b223137a3889f68dd603eca9237b842f",
-      "source": "updatepic(2).zip",
-      "reason": "利用者提供の画像追加のみ。認識用の分類・照合見本への追加は別作業とし、既存辞書を変更しない。"
-    },
-    {
-      "image_file": "UT_Hero_ProfilePhoto_129_01.png",
-      "sha256": "f2ac8efeda33c9193973e0bc21c81b4c22bdf22a75aad1a76610bec7f24aa748",
-      "source": "updatepic(2).zip",
-      "reason": "利用者提供の画像追加のみ。認識用の分類・照合見本への追加は別作業とし、既存辞書を変更しない。"
-    },
-    {
-      "image_file": "UT_Hero_ProfilePhoto_307.png",
-      "sha256": "240f69f95d9649686f0db24bae675f13fe9984662c73f21774c4a5d692f4d5b8",
-      "source": "updatepic(2).zip",
-      "reason": "利用者提供の画像追加のみ。認識用の分類・照合見本への追加は別作業とし、既存辞書を変更しない。"
-    },
-    {
-      "image_file": "UT_Hero_ProfilePhoto_308.png",
-      "sha256": "6f97a24ef9e99627cd7e92bfade0dd7335641471b4ba1e8ebd4e72b7cee410ac",
       "source": "updatepic(2).zip",
       "reason": "利用者提供の画像追加のみ。認識用の分類・照合見本への追加は別作業とし、既存辞書を変更しない。"
     }

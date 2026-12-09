@@ -2199,5 +2199,71 @@ window.ScreenReaderMiniCharacterMappingData = [
     "status": "確認済み",
     "reference_images": "images/Monster/Rescue_Bunny_20261112.png",
     "notes": "提供画像を既存のゲーム内サムネイルと目視照合。PTキャラとして誤認しないための除外辞書。"
+  },
+  {
+    "image_file": "UT_Hero_ProfilePhoto_1076.png",
+    "entity_type": "モンスター",
+    "character_id": "",
+    "monster_ids": "M0125",
+    "name": "トレンディウィザード",
+    "reader_target": "対象外",
+    "status": "確認済み",
+    "reference_images": "images/Monster/Trendy_Wizard_Capture.png",
+    "notes": "利用者指定1076と図鑑の撮影画像を目視照合。PTキャラの誤認を防ぐ除外見本。"
+  },
+  {
+    "image_file": "UT_Hero_ProfilePhoto_125_02.png",
+    "entity_type": "キャラクター",
+    "character_id": "24",
+    "monster_ids": "",
+    "name": "モーゼス",
+    "reader_target": "対象",
+    "status": "確認済み",
+    "reference_images": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_125.png",
+    "notes": "既存の通常ProfilePhotoと髪・顔の絵柄を目視照合した衣装違い。"
+  },
+  {
+    "image_file": "UT_Hero_ProfilePhoto_128_02.png",
+    "entity_type": "キャラクター",
+    "character_id": "28",
+    "monster_ids": "",
+    "name": "リンリン",
+    "reader_target": "対象",
+    "status": "確認済み",
+    "reference_images": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_128.png",
+    "notes": "既存の通常ProfilePhotoと髪・顔の絵柄を目視照合した衣装違い。"
+  },
+  {
+    "image_file": "UT_Hero_ProfilePhoto_129_01.png",
+    "entity_type": "キャラクター",
+    "character_id": "29",
+    "monster_ids": "",
+    "name": "サイクス",
+    "reader_target": "対象",
+    "status": "確認済み",
+    "reference_images": "images/UT_Hero_ProfilePhoto/UT_Hero_ProfilePhoto_129.png",
+    "notes": "既存の通常ProfilePhotoと髪・顔の絵柄を目視照合した衣装違い。"
+  },
+  {
+    "image_file": "UT_Hero_ProfilePhoto_307.png",
+    "entity_type": "キャラクター",
+    "character_id": "108",
+    "monster_ids": "",
+    "name": "二階堂ヒロ",
+    "reader_target": "対象",
+    "status": "確認済み",
+    "reference_images": "images/character/Hiro_Capture.png",
+    "notes": "2026-12-08図鑑撮影と黒髪・赤い髪飾り・服装を目視照合。実戦HUDの精度は未検証。"
+  },
+  {
+    "image_file": "UT_Hero_ProfilePhoto_308.png",
+    "entity_type": "キャラクター",
+    "character_id": "107",
+    "monster_ids": "",
+    "name": "桜羽エマ",
+    "reader_target": "対象",
+    "status": "確認済み",
+    "reference_images": "images/character/Ema_Capture.png",
+    "notes": "2026-12-08図鑑撮影と白髪・白い花飾り・服装を目視照合。実戦HUDの精度は未検証。"
   }
 ];
